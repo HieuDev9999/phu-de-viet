@@ -17,7 +17,7 @@
 :root{--room:#2a2420;--well:#1d1815;--raise:#352d28;--line:#4b413a;--bone:#f0e9de;--dim:#bbb0a2;--sub:#f7d84a;--ink:#221a10;--cy:#9dbcc0;--cy-deep:#5f8087;--brick:#bf4a30;--brick-t:#f09478;
 --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--r:4px;--topbar:64px;--out:cubic-bezier(.16,1,.3,1);color-scheme:dark}
 *{box-sizing:border-box}
-html{background:var(--room);-webkit-text-size-adjust:100%}
+html{overflow-x:hidden;overflow-x:clip;background:var(--room);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--room);color:var(--bone);font:400 16px/1.5 Archivo,system-ui,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;min-height:100vh;min-height:100dvh}
 h1,h2,h3,p,ol,ul,dl,dd,fieldset{margin:0;padding:0;border:0}
 ol,ul{list-style:none}
@@ -103,7 +103,7 @@ text-shadow:.055em 0 0 #15100a,-.055em 0 0 #15100a,0 .055em 0 #15100a,0 -.055em 
 .trans .play{width:52px;background:var(--raise);border-color:var(--line)}.p2{display:none}.playing .p1{display:none}.playing .p2{display:block}.p1 path{fill:currentColor}
 .clock{font-size:20px;font-weight:650;line-height:1.2;white-space:nowrap}.clock .of{font-size:15px;font-weight:400;color:var(--dim);margin-left:8px}
 .read{color:var(--dim);font-size:15px;line-height:1.35;min-width:0}.read b{color:var(--bone);font-weight:600}.read em{font-style:normal;font-weight:650;color:var(--brick-t)}
-.hold{touch-action:none}.hold[aria-pressed=true]{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.hold{touch-action:none}.hold .ngan{display:none}.hold[aria-pressed=true]{background:var(--bone);color:var(--ink);border-color:var(--bone)}
 
 .ribbon{position:relative;height:88px;background:var(--well);overflow:hidden;touch-action:pan-y;cursor:grab;border-radius:2px}
 .ribbon:active{cursor:grabbing}
@@ -202,7 +202,7 @@ input:hover,select:hover,textarea:hover{border-color:var(--cy-deep)}input::place
   .screen[data-shape=doc]{aspect-ratio:1/1;--img:.5625;--fs:4.5cqw}.screen[data-shape=doc] .matte{width:21.9%}
   .screen.empty{aspect-ratio:1/1}
   .deck{grid-template-columns:auto 1fr auto;gap:4px 10px}.read{grid-column:1/4;min-height:42px}.trans .play{width:48px}.trans{gap:0}.clock .of{display:block;margin:0}.clock{font-size:18px}
-  .hold{padding:0 12px;font-size:15px}.hold span{white-space:normal;text-align:left;line-height:1.15;max-width:92px}
+  .hold{padding:0 10px;font-size:15px;gap:6px}.hold .dai{display:none}.hold .ngan{display:inline;white-space:nowrap}
   .ribbon{margin:0 -16px;border-radius:0;height:78px}.limit{bottom:calc(17px + 44px*.625)}
   .diag{font-size:18px}
   .seg{display:flex;width:100%}.seg label{flex:1 1 auto}.seg span{justify-content:center;padding:0 6px;font-size:15px;gap:6px}
@@ -280,7 +280,7 @@ input:hover,select:hover,textarea:hover{border-color:var(--cy-deep)}input::place
       </div>
       <p class="clock"><span id="now">00:00,000</span><span class="of" id="total">00:00</span></p>
       <p class="read" id="read"></p>
-      <button class="btn hold" id="hold" type="button" aria-pressed="false" title="Giữ để xem bản gốc (giữ phím O)"><svg class="ic " viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6"/></svg><span>Giữ để xem bản gốc</span></button>
+      <button class="btn hold" id="hold" type="button" aria-label="Giữ để xem bản gốc" aria-pressed="false" title="Giữ để xem bản gốc (giữ phím O)"><svg class="ic " viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6"/></svg><span class="dai">Giữ để xem bản gốc</span><span class="ngan" aria-hidden="true">Bản gốc</span></button>
     </div>
 
     <div class="ribbon" id="ribbon" role="slider" tabindex="0" aria-label="Dải thời gian, kéo để tua" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">

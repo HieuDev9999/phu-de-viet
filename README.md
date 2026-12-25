@@ -2,6 +2,8 @@
 
 Công cụ sửa phụ đề .srt và .vtt cho người dựng video bằng CapCut, Premiere: chia lại dòng mà không cắt đôi từ ghép tiếng Việt. Chạy ngay trong trình duyệt, không cần cài đặt, không cần tài khoản.
 
+![Màn hình Phụ Đề Việt với tệp mẫu](docs/man-hinh.jpg)
+
 ## Làm được gì
 
 - Chia lại dòng và câu theo khổ ngang 16:9 (42 ký tự, 2 dòng), khổ dọc 9:16 (18 đến 22 ký tự, 1 hoặc 2 dòng) hoặc số bạn tự đặt.
