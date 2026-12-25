@@ -1,0 +1,9 @@
+{
+  "name": "phu-de-viet",
+  "version": "1.0.0",
+  "description": "Sửa phụ đề .srt/.vtt tiếng Việt: chia lại dòng mà không tách đôi từ ghép, báo câu đọc không kịp, chỉnh giờ. Chạy ngay trong trình duyệt.",
+  "license": "MIT",
+  "private": true,
+  "scripts": { "test": "node --test", "build": "node build.mjs", "words": "node tools/tao-tu-dien.mjs" },
+  "devDependencies": { "@vntk/dictionary": "^1.0.0", "jsdom": "^31.3.0" }
+}
